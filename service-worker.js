@@ -1,9 +1,9 @@
 
 self.addEventListener("install", function(e) {
   e.waitUntil(
-    caches.open("la-zona-dj-dj-cache").then(function(cache) {
+    caches.open("radio-inca-cache").then(function(cache) {
       return cache.addAll([
-        "index_la_zona_del_dj_notificacion_ok.htm",
+        "index_radio_inca_965fm_notificacion_ok.html",
         "manifest.json"
       ]);
     })
