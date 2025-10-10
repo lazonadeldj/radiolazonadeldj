@@ -1,16 +1,18 @@
 
-self.addEventListener("install", function(e) {
+self.addEventListener('install', function(e) {
   e.waitUntil(
-    caches.open("radio-inca-cache").then(function(cache) {
+    caches.open('radio-fama-cache').then(function(cache) {
       return cache.addAll([
-        "index_radio_inca_965fm_notificacion_ok.html",
-        "manifest.json"
+        '/',
+        '/index.html',
+        '/manifest.json',
+        'https://i.ibb.co/0ySxmdZw/logodiscogira.png'
       ]);
     })
   );
 });
 
-self.addEventListener("fetch", function(e) {
+self.addEventListener('fetch', function(e) {
   e.respondWith(
     caches.match(e.request).then(function(response) {
       return response || fetch(e.request);
