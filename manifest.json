@@ -1,0 +1,21 @@
+
+{
+  "name": "LA ZONA DEL DJ",
+  "short_name": "LA ZONA DEL DJ",
+  "start_url": "index_la_zona_del_dj_notificacion_ok.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#e91e63",
+  "icons": [
+    {
+      "src": "https://i.ibb.co/ZRrQf1D0/Fondo-app.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://i.ibb.co/0ySxmdZw/logodiscogira.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

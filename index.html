@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js');
+    }
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById("installBtn");
+      if (btn) btn.style.display = "block";
+    });
+
+    function installApp() {
+      const btn = document.getElementById("installBtn");
+      btn.style.display = "none";
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => {
+        deferredPrompt = null;
+      });
+    }
+  </script>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ffe600">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').then(function(reg) {
+        console.log("Service Worker registrado:", reg);
+      }).catch(function(err) {
+        console.log("Error al registrar Service Worker:", err);
+      });
+    }
+  </script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LA ZONA DEL DJ</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: transparent;
+      color: white;
+      overflow: hidden;
+    }
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100vh;
+      justify-content: space-between;
+      padding: 20px;
+      position: relative;
+    }
+    .logo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: white;
+      overflow: hidden;
+      margin-top: 40px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .player-btn {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: #e91e63;
+      color: white;
+      border: none;
+      font-size: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    .socials {
+      position: absolute;
+      right: 15px;
+      top: 180px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .socials a {
+      width: 40px;
+      height: 40px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: black;
+      font-size: 20px;
+      text-decoration: none;
+    }
+    .now-playing {
+      width: 100%;
+      background: #111;
+      padding: 15px;
+      text-align: center;
+      font-size: 15px;
+    }
+  
+.video-fondo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -1;
+}
+.video-fondo video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  
+}
+
+
+
+.video-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -3;
+  clip-path: polygon(0 50%, 100% 30%, 100% 100%, 0 100%);
+}
+.video-bottom video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.45);
+  transform-origin: center top;
+  
+}
+
+
+.video-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -3;
+  clip-path: polygon(0 0, 100% 0, 100% 95%, 0 75%);
+}
+.video-top video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  
+}
+
+
+overlay-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  clip-path: polygon(0 0, 100% 0, 100% 95%, 0 75%);
+  background: linear-gradient(to bottom, rgba(0, 85, 170, 0.3), rgba(0, 85, 170, 0.05));
+  z-index: -2;
+}
+
+
+overlay-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  clip-path: polygon(0 55%, 100% 35%, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom, rgba(255, 105, 180, 0.75), rgba(255, 20, 147, 0.65));
+  z-index: -2;
+}
+
+@keyframes wave {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05) rotate(-2deg); }
+  100% { transform: scale(1); }
+}
+.logo {
+  animation: wave 2.5s infinite ease-in-out;
+}
+
+.logo::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  animation: ripple 2s infinite;
+  z-index: 1;
+}
+@keyframes ripple {
+  0% { transform: scale(1); opacity: 0.8; }
+  70% { transform: scale(1.5); opacity: 0.2; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.logo {
+  animation: spin 10s linear infinite;
+}
+
+@keyframes parpadeo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.envivo {
+  animation: parpadeo 1s infinite;
+}
+
+@keyframes fade {
+  0% { opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.frase-rotativa span {
+  animation: fade 3s ease-in-out infinite;
+}
+
+@keyframes scroll-left {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+    .social-btn {
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .social-btn:hover {
+      transform: scale(1.2) rotate(5deg);
+      opacity: 0.85;
+    }
+    .social-btn:nth-child(1) { animation: pop 0.6s ease-out forwards; animation-delay: 0.2s; }
+    .social-btn:nth-child(2) { animation: pop 0.6s ease-out forwards; animation-delay: 0.4s; }
+    .social-btn:nth-child(3) { animation: pop 0.6s ease-out forwards; animation-delay: 0.6s; }
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+.social-bar a {
+  opacity: 0;
+  transform: translateX(50px) scale(0.6);
+  animation: socialEnter 0.5s ease-out forwards;
+}
+.social-bar a:nth-child(1) { animation-delay: 0.1s; }
+.social-bar a:nth-child(2) { animation-delay: 0.2s; }
+.social-bar a:nth-child(3) { animation-delay: 0.3s; }
+.social-bar a:nth-child(4) { animation-delay: 0.4s; }
+.social-bar a:nth-child(5) { animation-delay: 0.5s; }
+
+.social-bar a:hover {
+  transform: scale(1.2) rotate(-5deg);
+  transition: transform 0.3s ease;
+  opacity: 0.9;
+}
+
+@keyframes socialEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(50px) scale(0.6);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+</style>
+
+<script>
+  document.addEventListener("contextmenu", function(e) {
+    e.preventDefault();
+  });
+  document.addEventListener("selectstart", function(e) {
+    e.preventDefault();
+  });
+  document.addEventListener("dragstart", function(e) {
+    e.preventDefault();
+  });
+</script>
+
+</head>
+<body>
+  <button id="installBtn" onclick="installApp()" style="display:none;position:fixed;bottom:20px;right:20px;padding:10px 16px;font-size:16px;background:#e91e63;color:white;border:none;border-radius:8px;z-index:1000;">📲 Instalar app</button>
+
+<div id="install-popup" style="
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: black;
+  padding: 20px 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 10000;
+  text-align: center;
+  display: none;
+">
+  <p style="margin-bottom: 15px; font-size: 16px;">¿Quieres instalar <b>LA ZONA DEL DJ</b> como app?</p>
+  <button id="install-btn-popup" style="
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    font-size: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+  ">📲 Instalar App - Por favor</button>
+</div>
+
+
+
+
+<!-- Botón de compartir -->
+<div class="share-button" onclick="toggleShareMenu()" style="position: fixed; top: 20px; right: 20px; z-index: 999; cursor: pointer;">
+<img alt="Compartir" height="40" src="https://i.postimg.cc/Cxhmb4Ny/share.png" width="40"/>
+</div>
+<!-- Menú de compartir -->
+<div class="share-menu" id="shareMenu" style="position: fixed; top: 70px; right: 20px; background: white; border: 1px solid #ccc; border-radius: 10px; padding: 10px; display: none; box-shadow: 0 0 10px rgba(0,0,0,0.2); z-index:999;">
+<a href="https://api.whatsapp.com/send?text=Escucha%20La%20Zona%20Del%20Dj%20https://radiolazonadeldj.blogspot.com/" style="display: block; text-decoration: none; color: #333; padding: 5px 0; font-size: 14px;" target="_blank">Compartir por WhatsApp</a>
+<a href="https://www.facebook.com/radiolazonadeldj" style="display: block; text-decoration: none; color: #333; padding: 5px 0; font-size: 14px;" target="_blank">Compartir en Facebook</a>
+<a href="https://twitter.com/" style="display: block; text-decoration: none; color: #333; padding: 5px 0; font-size: 14px;" target="_blank">Compartir en Twitter</a>
+<a href="#" onclick="copiarEnlace(); return false;" style="display: block; text-decoration: none; color: #333; padding: 5px 0; font-size: 14px;">Copiar enlace</a>
+</div>
+
+<div class="social-bar" style="position: fixed; right: 10px; top: 40%; transform: translateY(-50%); z-index: 10; display: flex; flex-direction: column; gap: 10px;">
+<a href="https://facebook.com/radiopasion" target="_blank"><img height="40" src="https://i.postimg.cc/8kfCdqnt/facebook.png" width="40"/></a>
+<a href="https://www.facebook.com/radiolazonadeldj" target="_blank"><img height="40" src="https://i.postimg.cc/8z59MVZC/youtube.png" width="40"/></a>
+<a href="https://chat.whatsapp.com/EmGHfAS0YeH5jVmTQzohRY" target="_blank"><img height="40" src="https://i.postimg.cc/1zFWrRwy/whatsapp.png" width="40"/></a>
+<a href="https://www.tiktok.com/@radiolazonadeldj" target="_blank"><img height="40" src="https://i.postimg.cc/c1FcYt2Q/tiktok.png" width="40"/></a>
+<a href="https://radiolazonadeldj.blogspot.com" target="_blank"><img height="40" src="https://i.postimg.cc/wvLjzNNn/telegram-icon-free-png.png" width="40"/></a>
+<a href="https://my.cbox.ws/radiolazonadeldj" target="_blank"><img height="40" src="https://i.ibb.co/5XCySWHt/chat.png" width="40"/></a>
+</div>
+<div class="image-top" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: url('https://i.postimg.cc/JnXGVR4b/images-2025-06-15-T203242-968.jpg') no-repeat center center / cover; clip-path: polygon(0 0, 100% 0, 100% 95%, 0 75%); z-index: -3;"></div>
+
+<div id="caratula-blur-top" style="position: fixed; top: 0; left: 0; width: 100vw; height: 250px;clip-path: polygon(0 0, 100% 0, 100% 100%, 0 80%);background-size: cover; background-position: center;backdrop-filter: blur(14px); z-index: 1; display: none;"></div>
+
+<div class="overlay-bottom"></div><div id="fondo-amarillo-dinamico" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; clip-path: none; background: rgba(255, 255, 0, 0.3); z-index: -2; display: none; background-size: cover; background-position: center; backdrop-filter: blur(6px); position: fixed; background-blend-mode: overlay; background-color: rgba(255,255,0,0.35);"></div>
+<div class="overlay-top"></div>
+<div class="video-bottom">
+<video autoplay="" loop="" muted="">
+<source src="https://rolandobueno.free.site.pro/gallery/video.mp4" type="video/mp4"/>
+</video>
+</div>
+<div class="container">
+<div class="logo" style="position: relative;  z-index: 2; border: 4px solid white;">
+<img alt="LA ZONA DEL DJ" id="logo-img" src="https://i.ibb.co/0ySxmdZw/logodiscogira.png"/>
+</div><div class="envivo" style="position: absolute; top: 305px; left: 50%; transform: translateX(-50%); background-color: red; color: white; padding: 5px 15px; font-size: 14px; font-weight: bold; border-radius: 4px; z-index: 4; box-shadow: 0 0 5px black;">EN VIVO</div><h1 style="position: absolute; top: 340px; left: 50%; transform: translateX(-50%); color: white; font-size: 24px; font-weight: bold; z-index: 3; white-space: nowrap; text-align: center;">LA ZONA DEL DJ</h1>
+<div class="frase-rotativa" style="position: absolute;
+    top: 360px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    z-index: 3;
+    text-align: center;
+    min-height: 1.2em; text-shadow: -1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black, 1px 1px 0 black;">
+<span id="frase-texto">Transmite desde Cajamarca Perú</span>
+</div>
+<button class="player-btn" onclick="togglePlay()">▶</button>
+<div class="now-playing" id="song-title" style="visibility:hidden; height:0; overflow:hidden;">
+      Cargando canción...
+    </div>
+</div>
+<audio id="radio" preload="none" src="https://stream.zeno.fm/sf5prozqc99uv"></audio>
+<script>
+    const audio = document.getElementById('radio');
+    const btn = document.querySelector('.player-btn');
+    let isPlaying = false;
+    function togglePlay() {
+      if (isPlaying) {
+        audio.pause();
+        btn.textContent = '▶';
+      } else {
+        
+    const jingle = new Audio("https://rolandobueno.free.site.pro/gallery/La%20Zona%20Del%20Dj%20Radio%20Online.wav");
+    btn.enabled = true;
+    btn.textContent = "…";
+    jingle.play().then(() => {
+      jingle.onended = () => {
+
+audio.play().then(() => {
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: titulo || "LA ZONA DEL DJ",
+      artist: "LA ZONA DEL DJ",
+      album: "En Vivo",
+      artwork: [
+        { src: caratula || "https://i.ibb.co/0ySxmdZw/logodiscogira.png", sizes: "300x300", type: "image/jpeg" }
+      ]
+    });
+  }
+});
+
+        btn.disabled = false;
+        btn.textContent = "⏸";
+        isPlaying = true;
+      };
+    }).catch(() => {
+      btn.disabled = false;
+      btn.textContent = "▶";
+      alert("Toca para activar el sonido");
+    });
+
+        btn.textContent = '⏸';
+      }
+      isPlaying = !isPlaying;
+    }
+
+    // Simulación de actualización de canción (puede ser reemplazado por API real)
+    setTimeout(() => {
+      document.getElementById('song-title').textContent = 'Los Titanes - Eres Mi Razón de Ser';
+    }, 2000);
+  </script>
+<div id="metadata" style="position: fixed; bottom: 80px; left: 0px; background: #ffe600; color: black; font-weight: bold; padding: 5px 10px; font-size: 17px; text-align: left; white-space: nowrap; overflow: hidden; width: 55vw; border-radius: 0 6px 6px 0; z-index: 10;"><div style="font-size: 13px; font-weight: bold; color: #000; margin-bottom: 4px;">🎧 TOCANDO AHORA</div><span id="metadata-text" style="display: inline-block; min-width: 100%; animation: scroll-left 12s linear infinite; color: #0033cc;">Cargando canción...</span></div>
+<script>
+const source = new EventSource("https://api.zeno.fm/mounts/metadata/subscribe/sf5prozqc99uv");
+
+function buscarEniTunes(titulo) {
+  return fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(titulo)}&limit=1`)
+    .then(res => res.json())
+    .then(json => {
+      if (json.results && json.results.length > 0) {
+        return json.results[0].artworkUrl100.replace("100x100", "300x300");
+      }
+      return null;
+    });
+}
+
+function buscarEnDeezer(titulo) {
+  return fetch(`https://api.deezer.com/search?q=${encodeURIComponent(titulo)}&output=jsonp`)
+    .then(res => res.text())
+    .then(txt => {
+      const jsonText = txt.substring(txt.indexOf("(") + 1, txt.lastIndexOf(")"));
+      const json = JSON.parse(jsonText);
+      if (json.data && json.data.length > 0) {
+        return json.data[0].album.cover_big;
+      }
+      return null;
+    });
+}
+
+source.onmessage = async function(event) {
+  const data = JSON.parse(event.data);
+  const titulo = data.streamTitle || "🎵 Transmitiendo música en vivo...";
+  document.getElementById("metadata-text").textContent = titulo;
+
+  const logo = document.getElementById("logo-img");
+  let caratula = await buscarEniTunes(titulo);
+  if (!caratula) {
+    caratula = await buscarEnDeezer(titulo);
+  }
+
+  logo.src = caratula || "https://i.ibb.co/0ySxmdZw/logodiscogira.png";
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: titulo,
+        artist: "LA ZONA DEL DJ",
+        album: "En Vivo",
+        artwork: [
+          { src: caratula || "https://i.ibb.co/0ySxmdZw/logodiscogira.png", sizes: "300x300", type: "image/jpeg" }
+        ]
+      });
+    }
+
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: titulo,
+        artist: "LA ZONA DEL DJ",
+        album: "En Vivo",
+        artwork: [
+          { src: caratula || "https://i.ibb.co/0ySxmdZw/logodiscogira.png", sizes: "300x300", type: "image/jpeg" }
+        ]
+      });
+    }
+
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: titulo,
+      artist: "LA ZONA DEL DJ",
+      album: "En Vivo",
+      artwork: [
+        { src: caratula || "https://i.ibb.co/0ySxmdZw/logodiscogira.png", sizes: "300x300", type: "image/jpeg" }
+      ]
+    });
+  }
+
+  const caratulaBlurTop = document.getElementById("caratula-blur-top");
+  if (caratula && caratulaBlurTop) {
+    
+    caratulaBlurTop.style.display = "block";
+  } else if (caratulaBlurTop) {
+    caratulaBlurTop.style.display = "none";
+    
+  }
+
+};
+
+  const fondoAmarillo = document.getElementById("fondo-amarillo-dinamico");
+  if (caratula && fondoAmarillo) {
+    fondoAmarillo.style.display = "block";
+  } else if (fondoAmarillo) {
+    fondoAmarillo.style.display = "none";
+  }
+
+  if (caratula && fondoAmarillo) {
+    fondoAmarillo.style.backgroundImage = `url(${caratula})`;
+    fondoAmarillo.style.display = "block";
+  } else if (fondoAmarillo) {
+    fondoAmarillo.style.display = "none";
+    fondoAmarillo.style.backgroundImage = "";
+  }
+</script><script>
+function toggleShareMenu() {
+  const menu = document.getElementById('shareMenu');
+  menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+}
+function copiarEnlace() {
+  const enlace = "https://radiopasion.com";
+  navigator.clipboard.writeText(enlace)
+    .then(() => alert("¡Enlace copiado al portapapeles!"))
+    .catch(err => alert("Error al copiar el enlace"));
+}
+document.addEventListener('click', function(e) {
+  const menu = document.getElementById('shareMenu');
+  const button = document.querySelector('.share-button');
+  if (menu && !menu.contains(e.target) && !button.contains(e.target)) {
+    menu.style.display = 'none';
+  }
+});
+</script>
+
+
+
+
+
+
+<script>
+const frases = ["Transmite desde Riobamba EC", "Djz Trabajando:", "En Cabina Dj Rolando Bueno ", "Juan Carlos Carrasco Dj thor mix",];
+let i = 0;
+setInterval(() => {
+  document.getElementById("frase-texto").textContent = frases[i];
+  i = (i + 1) % frases.length;
+}, 3000);
+</script>
+
+
+<script>
+let deferredPrompt;
+const popup = document.getElementById("install-popup");
+const installBtnPopup = document.getElementById("install-btn-popup");
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  popup.style.display = "block";
+
+  installBtnPopup.addEventListener("click", async () => {
+    popup.style.display = "none";
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === "accepted") {
+      console.log("App instalada");
+    }
+    deferredPrompt = null;
+  });
+});
+</script>
+
+
+
+<footer id="footer-rotativo" style="position:fixed;bottom:0;width:100%;text-align:center;padding:6px 10px;color:#ffffff;font-size:14px;z-index:999;font-weight:500;opacity:1;pointer-events:none;text-shadow:1px 1px 3px rgba(0,0,0,0.7);">
+  <span id="rotativo" style="transition: opacity 0.5s ease;">LA ZONA DEL DJ RADIO</span>
+</footer>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const frases = ['LA ZONA DEL DJ RADIO', 'RIOBAMBA - ECUADOR', 'UN SONIDO CON CLASE'];
+    let i = 0;
+    const rotador = document.getElementById("rotativo");
+
+    function rotarTexto() {
+      rotador.style.opacity = 0;
+      setTimeout(() => {
+        rotador.textContent = frases[i];
+        rotador.style.opacity = 1;
+        i = (i + 1) % frases.length;
+      }, 500);
+    }
+
+    rotarTexto();
+    setInterval(rotarTexto, 5000);
+  });
+</script>
+</body>
+
+
+
+
+</html>
