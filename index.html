@@ -95,7 +95,7 @@
   </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>LA ZONA DEL DJ - SUENA BIEN</title>
+<title>LA ZONA DEL DJ</title>
 <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -752,7 +752,7 @@ overlay-bottom {
 <div class="barra"></div>
 </div>
 <div class="envivo" style="position: absolute; top: 400px; left: 50%; transform: translateX(-50%); background-color: red; color: white; padding: 5px 15px; font-size: 14px; font-weight: bold; border-radius: 4px; z-index: 4; box-shadow: 0 0 5px black;">EN VIVO</div>
-<h1 style="position: absolute; top: 430px; left: 50%; transform: translateX(-50%); color: white; font-size: 24px; font-weight: bold; z-index: 3; white-space: nowrap; text-align: center;">LA ZONA DEL DJ - SUENA BIEN</h1>
+<h1 style="position: absolute; top: 430px; left: 50%; transform: translateX(-50%); color: white; font-size: 24px; font-weight: bold; z-index: 3; white-space: nowrap; text-align: center;">LA ZONA DEL DJ - </h1>
 <div class="frase-rotativa" style="position: absolute;
     top: 456px;
     left: 50%;
@@ -798,8 +798,8 @@ overlay-bottom {
 audio.play().then(() => {
   if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: titulo || "LA ZONA DEL DJ - SUENA BIEN",
-      artist: "LA ZONA DEL DJ - SUENA BIEN",
+      title: titulo || "LA ZONA DEL DJ",
+      artist: "LA ZONA DEL DJ",
       album: "En Vivo",
       artwork: [
         { src: caratula || "https://i.ibb.co/0ySxmdZw/logodiscogira.png", sizes: "300x300", type: "image/jpeg" }
@@ -836,7 +836,7 @@ audio.play().then(() => {
       document.getElementById('song-title').textContent = 'Los Titanes - Eres Mi Razón de Ser';
     }, 2000);
   </script>
-<div id="metadata" style="position: fixed; bottom: 80px; left: 0px; background: #00cc00; color: white; font-weight: bold; padding: 5px 10px; font-size: 17px; text-align: left; white-space: nowrap; overflow: hidden; width: 55vw; border-radius: 0 6px 6px 0; z-index: 10;"><div style="font-size: 13px; font-weight: bold; color: white; margin-bottom: 4px;">🎧 TOCANDO AHORA</div><span id="metadata-text" style="display: inline-block;  min-width: 100%;  animation: scroll-left 12s linear infinite; ; color: white">LA ZONA DEL DJ - SUENA BIEN</span></div>
+<div id="metadata" style="position: fixed; bottom: 80px; left: 0px; background: #00cc00; color: white; font-weight: bold; padding: 5px 10px; font-size: 17px; text-align: left; white-space: nowrap; overflow: hidden; width: 55vw; border-radius: 0 6px 6px 0; z-index: 10;"><div style="font-size: 13px; font-weight: bold; color: white; margin-bottom: 4px;">🎧 TOCANDO AHORA</div><span id="metadata-text" style="display: inline-block;  min-width: 100%;  animation: scroll-left 12s linear infinite; ; color: white">LA ZONA DEL DJ</span></div>
 
 <script>
 let deferredPrompt;
@@ -864,7 +864,7 @@ window.addEventListener("beforeinstallprompt", (e) => {
 </footer>
 <script>
   document.addEventListener("DOMContentLoaded", () => {
-    const frases = ['Desarrollado por Perú Streaming', 'Contactos: 51993111446', 'Recuerda paga después que se te entrega el servicio'];
+    const frases = ['LA ZONA DEL DJ', 'SONANDO DIFERENTE', 'DESDE LA CIUDAD BONITA'];
     let i = 0;
     const rotador = document.getElementById("rotativo");
 
@@ -968,7 +968,7 @@ source.onmessage = async function(event) {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: titulo,
-        artist: "LA ZONA DEL DJ - SUENA BIEN",
+        artist: "LA ZONA DEL DJ",
         album: "En Vivo",
         artwork: [
           { src: caratula || "https://i.ibb.co/0ySxmdZw/logodiscogira.png", sizes: "300x300", type: "image/jpeg" }
@@ -979,7 +979,7 @@ source.onmessage = async function(event) {
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: titulo,
-        artist: "LA ZONA DEL DJ - SUENA BIEN",
+        artist: "LA ZONA DEL DJ",
         album: "En Vivo",
         artwork: [
           { src: caratula || "https://i.ibb.co/0ySxmdZw/logodiscogira.png", sizes: "300x300", type: "image/jpeg" }
@@ -990,7 +990,7 @@ source.onmessage = async function(event) {
   if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: titulo,
-      artist: "LA ZONA DEL DJ - SUENA BIEN",
+      artist: "LA ZONA DEL DJ",
       album: "En Vivo",
       artwork: [
         { src: caratula || "https://i.ibb.co/0ySxmdZw/logodiscogira.png", sizes: "300x300", type: "image/jpeg" }
@@ -1046,7 +1046,7 @@ source.onmessage = async function(event) {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "LA ZONA DEL DJ - SUENA BIEN",
+          title: "LA ZONA DEL DJ",
           text: "Escucha L Zona Del Dj en vivo",
           url: window.location.href
         });
