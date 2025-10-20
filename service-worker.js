@@ -1,20 +1,18 @@
-
-self.addEventListener('install', function(e) {
+self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open('radio-fama-cache').then(function(cache) {
+    caches.open('la-zona-del-dj').then((cache) => {
       return cache.addAll([
-        '/',
-        '/index.html',
-        '/manifest.json',
-        'https://i.ibb.co/0ySxmdZw/logodiscogira.png'
+        './',
+        './index.html',
+        './manifest.json'
       ]);
     })
   );
 });
 
-self.addEventListener('fetch', function(e) {
+self.addEventListener('fetch', (e) => {
   e.respondWith(
-    caches.match(e.request).then(function(response) {
+    caches.match(e.request).then((response) => {
       return response || fetch(e.request);
     })
   );
